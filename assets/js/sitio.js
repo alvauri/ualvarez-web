@@ -25,7 +25,7 @@ const alPasarAEscritorio = (e) => { if (e.matches) abrirMenu(false); };
 if (escritorio.addEventListener) escritorio.addEventListener('change', alPasarAEscritorio);
 else escritorio.addListener(alPasarAEscritorio); // Safari anterior a 14
 
-const EMAIL = 'contacto@ualvarez.com.ar';
+const EMAIL = 'hola@ualvarez.com.ar';
 const aviso = document.getElementById('aviso');
 let temporizador;
 document.getElementById('copiar').addEventListener('click', async () => {
