@@ -1,7 +1,7 @@
 #!/bin/sh
-# Arma la carpeta «publico» con lo único que se publica en Cloudflare Pages.
+# Arma la carpeta «publico» con lo único que se publica en Cloudflare.
 # Es una lista cerrada a propósito: lo que no está acá (CLAUDE.md, .claude/, borradores, PDF internos) no sale a internet.
-# Cloudflare la corre en cada publicación (comando de compilación: sh construir.sh · carpeta de salida: publico).
+# La corre Wrangler antes de cada publicación («build» en wrangler.jsonc), que después sube solo «publico».
 set -eu
 rm -rf publico
 mkdir -p publico/assets

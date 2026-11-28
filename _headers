@@ -1,4 +1,4 @@
-# Cabeceras de seguridad para todo el sitio (Cloudflare Pages usa el mismo formato)
+# Cabeceras de seguridad para todo el sitio (Cloudflare usa el mismo formato que Netlify)
 /*
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Frame-Options: DENY
