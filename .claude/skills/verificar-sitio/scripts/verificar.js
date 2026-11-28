@@ -5,7 +5,7 @@
 //
 // Uso (desde la raíz del repo):
 //   node .claude/skills/verificar-sitio/scripts/verificar.js [--comparar origin/main] [--produccion] [--url DIRECCIÓN] [--salida DIR]
-//   --url revisa otra dirección publicada (por ejemplo https://ualvarez-web.pages.dev) en lugar de www.ualvarez.com.ar.
+//   --url revisa otra dirección publicada (por ejemplo https://ualvarez-web.p-uriel-alvarez.workers.dev) en lugar de www.ualvarez.com.ar.
 //
 // Sale con código 1 si alguna verificación falla. Escribe un resumen en Markdown por la salida estándar.
 
@@ -277,7 +277,7 @@ async function verificarProduccion(navegador) {
   }
   for (const archivo of PAGINAS) {
     const contexto = await navegador.newContext({ viewport: { width: 1280, height: 900 } });
-    // Cloudflare Pages sirve cada página sin «.html» (pedir /privacidad.html redirige a /privacidad).
+    // Cloudflare sirve cada página sin «.html» (pedir /privacidad.html redirige a /privacidad).
     const { csp, errores } = await abrir(contexto, `${URL_PRODUCCION}/${archivo === 'index.html' ? '' : archivo.replace(/\.html$/, '')}`, { bloquearHud: true });
     anotar('Producción', `${archivo}: sin bloqueos de CSP`, csp.length === 0, csp.join('\n'));
     anotar('Producción', `${archivo}: sin errores de JavaScript`, errores.length === 0, errores.join('\n'));

@@ -1,0 +1,23 @@
+// Configuración del Worker de Cloudflare que publica www.ualvarez.com.ar.
+// Cloudflare corre «npx wrangler deploy» en cada cambio de main: primero arma «publico/» con construir.sh
+// (la lista cerrada de archivos públicos) y después sube SOLO esa carpeta. CLAUDE.md y .claude/ nunca salen.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ualvarez-web",
+  "compatibility_date": "2026-11-27",
+  "build": {
+    "command": "sh construir.sh"
+  },
+  "assets": {
+    "directory": "./publico",
+    // Una dirección que no existe muestra 404.html con código 404
+    "not_found_handling": "404-page",
+    // /privacidad.html redirige a /privacidad (las direcciones del sitio van sin «.html»)
+    "html_handling": "auto-trailing-slash"
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": {
+    "enabled": true
+  }
+}
