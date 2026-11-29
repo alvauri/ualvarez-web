@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caso La Pizarra: una carta que el dueño cambia solo | ualvarez</title>
+  <meta name="description" content="Demo de ualvarez: la carta de un bodegón que el dueño actualiza desde una planilla de Google, con buscador, plato del día y reservas por WhatsApp. Probala vos mismo.">
+  <link rel="canonical" href="https://www.ualvarez.com.ar/caso-la-pizarra">
+
+  <meta property="og:title" content="Caso La Pizarra: una carta que el dueño cambia solo | ualvarez">
+  <meta property="og:description" content="La carta de un bodegón que el dueño actualiza desde una planilla de Google, con buscador, plato del día y reservas por WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.ualvarez.com.ar/caso-la-pizarra">
+  <meta property="og:site_name" content="ualvarez">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:image" content="https://www.ualvarez.com.ar/assets/trabajos/la-pizarra.webp">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="Carta de La Pizarra en la compu, con el menú del mediodía y el plato del día">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F3EDE4">
+
+  <link rel="icon" type="image/svg+xml" href="./assets/marca/favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/marca/ua-icono-512.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Space Grotesk es la letra de ualvarez; Cormorant y Jost son las de la carta de La Pizarra (solo para la muestra) -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Jost:wght@500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/servicio.css">
+  <style>
+    /* Colores de la carta de La Pizarra, solo para la muestra de «Probalo vos» */
+    :root {
+      --pizarra-crema: #EDE3D1;
+      --pizarra-verde: #3E6B4F;      /* sobre crema: 5,1:1 */
+      --pizarra-naranja: #A24B1C;    /* sobre crema: 5,4:1 */
+      --pizarra-tinta: #34342F;
+      --pizarra-gris: #5C554B;
+      --pizarra-linea: #8A7F70;
+      --pizarra-resaltado: #F2C9A5;  /* fondo del precio recién cambiado */
+    }
+
+    /* Encabezado del caso: texto y celular */
+    .caso-heroe .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--e-7); align-items: center; }
+    .caso-heroe .chip { margin-left: var(--e-2); vertical-align: middle; }
+    @media (max-width: 900px) { .caso-heroe .wrap { grid-template-columns: 1fr; } }
+
+    /* Marco de celular para las capturas */
+    .celu { width: min(17rem, 78vw); margin: 0 auto; padding: 10px; background: var(--tinta); border-radius: 40px; box-shadow: var(--sombra); }
+    .celu img { width: 100%; height: auto; border-radius: 30px; }
+
+    /* Antes y después */
+    .dos-columnas .chip { margin-bottom: var(--e-4); }
+    .dos-columnas .celu { width: min(14rem, 70vw); margin-top: var(--e-5); }
+
+    /* Cómo funciona: tres pasos */
+    .caso-pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 760px) { .caso-pasos { grid-template-columns: 1fr; } }
+
+    /* Probalo vos: planilla de muestra y carta */
+    .probador { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-5); margin-top: var(--e-7); }
+    @media (max-width: 760px) { .probador { grid-template-columns: 1fr; } }
+    .planilla { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio-tarjeta); padding: var(--e-6); }
+    @media (max-width: 760px) { .planilla { padding: var(--e-5); } }
+    .planilla h3 { margin-bottom: var(--e-3); }
+    .planilla label { display: block; margin-bottom: var(--e-4); color: var(--tinta-suave); }
+    .planilla table { width: 100%; border-collapse: collapse; font-size: var(--texto-chico); }
+    .planilla th, .planilla td { border: 1px solid var(--linea); padding: var(--e-2); text-align: left; }
+    .planilla th { background: var(--papel-claro); font-weight: 600; }
+    .planilla input { width: 100%; min-height: 44px; font: inherit; font-weight: 600; border: 2px solid var(--violeta); border-radius: var(--radio-chico); padding: var(--e-1) var(--e-2); background: var(--papel-claro); color: var(--tinta); }
+    .planilla .nota { margin: var(--e-4) 0 0; font-size: var(--texto-chico); color: var(--tinta-suave); }
+    .vista {
+      background: var(--pizarra-crema); color: var(--pizarra-tinta);
+      border: 1px solid var(--pizarra-linea); outline: 1px solid var(--pizarra-linea); outline-offset: -7px;
+      padding: var(--e-6); font-family: 'Jost', var(--fuente);
+    }
+    .vista h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; letter-spacing: 0;
+      font-size: 1.9rem; color: var(--pizarra-verde); text-align: center;
+      border-bottom: 1px solid var(--pizarra-linea); padding-bottom: var(--e-2); margin-bottom: var(--e-3);
+    }
+    .vista ul { list-style: none; margin: 0; padding: 0; }
+    .vista li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e-4); padding: var(--e-2) 0; font-size: var(--texto-chico); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+    .vista .precio { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.35rem; font-weight: 600; letter-spacing: 0; color: var(--pizarra-naranja); font-variant-numeric: lining-nums tabular-nums; padding: 0 var(--e-1); border-radius: var(--radio-chico); transition: background-color 1.2s ease; }
+    .vista .precio.cambio { background: var(--pizarra-resaltado); transition: none; }
+    .vista .nota { margin: var(--e-4) auto 0; text-align: center; font-size: var(--texto-chico); color: var(--pizarra-gris); }
+
+    /* También en la compu */
+    .navegador { margin: var(--e-7) 0 0; border: 1px solid var(--linea); border-radius: var(--radio-tarjeta); overflow: hidden; background: var(--blanco); box-shadow: var(--sombra); }
+    .navegador .barra { display: flex; align-items: center; gap: var(--e-2); padding: var(--e-3) var(--e-4); background: var(--papel-claro); border-bottom: 1px solid var(--linea); font-size: var(--texto-chico); color: var(--tinta-suave); }
+    .navegador .punto { width: 10px; height: 10px; border-radius: var(--radio-pildora); background: var(--linea); }
+    .navegador .direccion { margin-left: var(--e-3); background: var(--blanco); border-radius: var(--radio-pildora); padding: 2px var(--e-3); }
+    .navegador img { width: 100%; height: auto; }
+
+    /* Lo que tiene */
+    .lo-que-tiene .dos-columnas { margin-top: var(--e-7); }
+    .lo-que-tiene h3 { margin-bottom: var(--e-4); }
+
+    /* Aviso de demo en el contacto */
+    .contacto .ficticio { margin: var(--e-6) 0 0; font-size: var(--texto-chico); color: var(--tinta-suave-osc); }
+  </style>
+
+  <!-- Datos estructurados: la ruta de navegación. Es un bloque de datos, no un script. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.ualvarez.com.ar/" },
+    { "@type": "ListItem", "position": 2, "name": "Trabajos", "item": "https://www.ualvarez.com.ar/#trabajos" },
+    { "@type": "ListItem", "position": 3, "name": "Bodegón La Pizarra", "item": "https://www.ualvarez.com.ar/caso-la-pizarra" }
+  ]
+}
+  </script>
+  <script src="./assets/js/caso-la-pizarra.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="encabezado">
+  <div class="wrap">
+    <a href="./" class="marca" aria-label="ualvarez, volver al inicio">
+      <img src="./assets/marca/ualvarez-logo.svg" alt="ualvarez" width="128" height="22">
+    </a>
+    <a href="./#contacto" class="boton boton-principal boton-chico">Escribime</a>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="servicio-heroe caso-heroe">
+    <div class="wrap">
+      <div>
+        <nav class="migas" aria-label="Ruta de navegación">
+          <ol>
+            <li><a href="./">Inicio</a></li>
+            <li><a href="./#trabajos">Trabajos</a></li>
+            <li><span aria-current="page">Bodegón La Pizarra</span></li>
+          </ol>
+        </nav>
+        <span class="etiqueta">Caso · Bares y restaurantes <span class="etiqueta chip">Demo</span></span>
+        <h1>Una carta que el dueño cambia desde el celular, sin llamar a nadie.</h1>
+        <p class="intro">La Pizarra es un bodegón de barrio. Su carta se actualiza desde una planilla de Google y las reservas le llegan por WhatsApp.</p>
+        <div class="acciones">
+          <a class="boton boton-principal" href="https://la-pizarra-demo.pages.dev/" target="_blank" rel="noopener noreferrer">Probar la demo<span class="oculto"> (se abre en otra pestaña)</span><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></a>
+          <a class="boton boton-secundario" href="#como-funciona">Cómo funciona</a>
+        </div>
+      </div>
+      <div class="celu">
+        <img src="./assets/trabajos/la-pizarra/celu-portada.webp" width="560" height="1212" fetchpriority="high"
+          alt="La Pizarra en un celular: el nombre en letras finas verdes, el botón de reservar, el buscador y el plato del día en un recuadro.">
+      </div>
+    </div>
+  </section>
+
+  <section class="sin-borde-arriba">
+    <div class="wrap">
+      <div class="dos-columnas">
+        <div>
+          <span class="etiqueta chip">Antes</span>
+          <h2>Una carta en PDF que nadie quiere tocar</h2>
+          <ul class="guiones">
+            <li>La carta es un archivo largo, sin índice: para llegar a los postres hay que bajar y bajar.</li>
+            <li>Cada cambio de precio depende de otra persona, y mientras tanto la carta queda vieja.</li>
+            <li>En el celular hay que agrandar con los dedos para poder leerla.</li>
+          </ul>
+        </div>
+        <div>
+          <span class="etiqueta chip">Después</span>
+          <h2>Una carta que se lee bien en el celular</h2>
+          <ul class="guiones">
+            <li>Secciones con índice y buscador: escribís «milanesa» y aparece.</li>
+            <li>Los precios los cambia el dueño en una planilla, sin depender de nadie.</li>
+            <li>Un botón para reservar por WhatsApp, a cualquier hora.</li>
+          </ul>
+          <div class="celu">
+            <img src="./assets/trabajos/la-pizarra/celu-carta.webp" width="560" height="1212" loading="lazy"
+              alt="La carta de La Pizarra en el celular: la sección «Para picar» con títulos en cursiva verde, platos en mayúsculas y precios en naranja.">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <div class="wrap">
+      <span class="etiqueta">Cómo funciona</span>
+      <h2>El dueño no depende de nadie para cambiar un precio.</h2>
+      <ol class="pasos caso-pasos">
+        <li>
+          <span class="etiqueta">Paso 1</span>
+          <h3>Cambia la planilla</h3>
+          <p>Abre su planilla de Google, desde el celular o la compu, y escribe el precio nuevo. Si un plato se terminó, pone «No» y deja de mostrarse.</p>
+        </li>
+        <li>
+          <span class="etiqueta">Paso 2</span>
+          <h3>La web se actualiza sola</h3>
+          <p>En unos minutos la carta muestra el cambio. Sin llamar a nadie y sin tocar nada técnico.</p>
+        </li>
+        <li>
+          <span class="etiqueta">Paso 3</span>
+          <h3>El cliente reserva</h3>
+          <p>Toca «Reservar» y se le abre un chat de WhatsApp con el local, con el mensaje ya escrito.</p>
+        </li>
+      </ol>
+
+      <div class="probador">
+        <div class="planilla">
+          <h3>Probalo vos</h3>
+          <label for="precio-chorizo">Cambiá el precio del chorizo bombón, como lo haría el dueño en su planilla:</label>
+          <table>
+            <thead><tr><th scope="col">Sección</th><th scope="col">Plato</th><th scope="col">Precio</th></tr></thead>
+            <tbody>
+              <tr><td>De la parrilla</td><td>Chorizo bombón</td><td><input id="precio-chorizo" type="number" inputmode="numeric" min="0" step="100" value="5200"></td></tr>
+              <tr><td>De la parrilla</td><td>Vacío a la parrilla</td><td>24500</td></tr>
+              <tr><td>De la parrilla</td><td>Bife de chorizo</td><td>27900</td></tr>
+            </tbody>
+          </table>
+          <p class="nota">En la web real el cambio tarda unos minutos. Acá lo ves al instante.</p>
+        </div>
+        <div class="vista" aria-live="polite">
+          <h3>De la parrilla</h3>
+          <ul>
+            <li><span>Chorizo bombón</span><span class="precio" id="vista-chorizo">5.200</span></li>
+            <li><span>Vacío a la parrilla</span><span class="precio">24.500</span></li>
+            <li><span>Bife de chorizo</span><span class="precio">27.900</span></li>
+          </ul>
+          <p class="nota">Así lo ve el cliente en la carta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion-clara">
+    <div class="wrap">
+      <span class="etiqueta">También en la compu</span>
+      <h2>Pensada para el celular, aprovecha la pantalla grande.</h2>
+      <p class="intro">En la compu, el índice queda al costado y la carta se lee en dos columnas.</p>
+      <figure class="navegador">
+        <div class="barra" aria-hidden="true"><span class="punto"></span><span class="punto"></span><span class="punto"></span><span class="direccion">la-pizarra-demo.pages.dev</span></div>
+        <img src="./assets/trabajos/la-pizarra/compu-carta.webp" width="1200" height="720" loading="lazy"
+          alt="La carta de La Pizarra en la compu: el menú del mediodía en un recuadro verde, el índice al costado, el plato del día y la carta en dos columnas.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="lo-que-tiene">
+    <div class="wrap">
+      <span class="etiqueta">Lo que tiene</span>
+      <h2>Pensada para que no se rompa.</h2>
+      <div class="dos-columnas">
+        <div>
+          <h3>Para el cliente del bar</h3>
+          <ul class="guiones">
+            <li>Carta por secciones con índice y buscador</li>
+            <li>Plato del día y menú del mediodía destacados</li>
+            <li>Botón para reservar por WhatsApp</li>
+            <li>Carga rápido y se lee bien en cualquier celular</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Para el dueño</h3>
+          <ul class="guiones">
+            <li>Planilla con listas desplegables, que marca en rojo una fila incompleta</li>
+            <li>Una copia de la planilla todas las noches, en su propio Drive</li>
+            <li>Si la planilla falla, la web sigue mostrando la última carta buena</li>
+            <li>Un manual simple con qué hacer en cada caso</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacto oscuro">
+    <div class="wrap">
+      <span class="etiqueta">¿Tenés un bar o un restaurante?</span>
+      <h2>Contame cómo es tu carta hoy.</h2>
+      <p class="intro">Te digo cómo quedaría en tu web y qué cambiaría primero. Sin compromiso.</p>
+      <div class="acciones">
+        <a class="boton boton-principal" href="https://wa.me/5493412507273?text=Hola%20Uriel%2C%20vi%20el%20caso%20de%20La%20Pizarra%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>Escribime por WhatsApp<span class="oculto"> (se abre en otra pestaña)</span></a>
+        <a class="boton boton-secundario" href="mailto:hola@ualvarez.com.ar?subject=Consulta%20por%20una%20carta%20web&amp;body=Mi%20bar%20o%20restaurante%20es%3A%20%0A%0ALo%20que%20necesito%3A%20%0A%0AC%C3%B3mo%20me%20contact%C3%A1s%3A%20"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></g></svg>Escribime por mail</a>
+      </div>
+      <p class="ficticio">La Pizarra es un negocio ficticio, creado para mostrar este trabajo. Los platos y los precios son de muestra.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="oscuro">
+  <div class="wrap">
+    <img src="./assets/marca/ualvarez-logo-claro.svg" alt="ualvarez" width="104" height="18">
+    <p><a href="./">Inicio</a> · <a href="./privacidad.html">Política de privacidad</a> · © 2026 · Rosario, Argentina</p>
+  </div>
+</footer>
+
+</body>
+</html>
