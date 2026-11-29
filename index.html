@@ -233,6 +233,7 @@
     }
     .trabajo .detalle p { margin-bottom: var(--e-4); }
     .trabajo ul { margin: 0 0 var(--e-5); color: var(--tinta-suave); }
+    .trabajo .enlaces { display: flex; flex-wrap: wrap; column-gap: var(--e-6); }
     @media (max-width: 760px) { .trabajo { grid-template-columns: 1fr; gap: var(--e-4); padding: var(--e-6) 0; } }
 
     /* Garantías */
@@ -375,9 +376,32 @@
   <section id="trabajos">
     <div class="wrap">
       <span class="etiqueta">Trabajos</span>
-      <h2>Una demo para probar.</h2>
-      <p class="intro">Un portal de clientes que podés probar vos mismo, con tu propia cuenta.</p>
+      <h2>Dos demos para probar.</h2>
+      <p class="intro">Una carta que el dueño cambia desde una planilla y un portal de clientes. Probalas vos mismo.</p>
       <ul class="trabajos">
+        <li class="trabajo">
+          <div>
+            <h3>Bodegón La Pizarra</h3>
+            <p class="rubro">Carta para bares y restaurantes</p>
+            <span class="etiqueta chip">Demo</span>
+            <img class="captura" src="./assets/trabajos/la-pizarra.webp" width="960" height="600" loading="lazy"
+              alt="Carta de La Pizarra en la compu: el nombre en letras finas verdes, el buscador, el menú del mediodía en un recuadro verde y el plato del día con su precio en naranja.">
+          </div>
+          <div class="detalle">
+            <p>La carta de un bodegón que el dueño actualiza desde una planilla de Google, sin llamar a nadie. Cambia un precio o marca un plato como agotado, y la web lo muestra sola.</p>
+            <ul class="guiones">
+              <li>Carta por secciones, con buscador y plato del día</li>
+              <li>Precios y platos que se cambian desde la planilla</li>
+              <li>Reservas directo por WhatsApp</li>
+            </ul>
+            <div class="enlaces">
+              <a class="ver" href="https://la-pizarra-demo.pages.dev/" target="_blank" rel="noopener noreferrer">
+                Probar la demo<span class="oculto"> (se abre en otra pestaña)</span><svg aria-hidden="true"><use href="#i-abrir"/></svg>
+              </a>
+              <a class="ver" href="./caso-la-pizarra.html">Ver el caso<svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+            </div>
+          </div>
+        </li>
         <li class="trabajo">
           <div>
             <h3>Portal de clientes</h3>
