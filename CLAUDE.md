@@ -13,7 +13,7 @@ Un Worker de Cloudflare (`ualvarez-web`, conectado a este repo con Workers Build
 ## Cómo verlo y probarlo
 
 - No hay build ni linter. Para ver la página alcanza con abrir `index.html` o servir la carpeta (`python3 -m http.server`).
-- Después de cualquier cambio, correr la skill `verificar-sitio` (`node .claude/skills/verificar-sitio/scripts/verificar.js`, con `--comparar origin/main` si cambia cómo se ve). Revisa accesibilidad, CSP, desborde, objetivos táctiles, el menú para celular y «Copiar el email».
+- Después de cualquier cambio, correr la skill `verificar-sitio` (`node .claude/skills/verificar-sitio/scripts/verificar.js`, con `--comparar origin/main` si cambia cómo se ve). Revisa accesibilidad, CSP, desborde, objetivos táctiles, el menú para celular, «Copiar el email» y que WhatsApp se vea sin bajar en el celular.
 - Las cabeceras de `_headers` (incluida la Content-Security-Policy) solo se aplican en Cloudflare: abriendo los archivos en local no se prueban. Para probar la CSP hay que servir la carpeta con un servidor que agregue esas cabeceras.
 - En el panel de Cloudflare tienen que quedar apagadas las funciones que inyectan scripts en la página (ofuscación de emails, Rocket Loader, Web Analytics automático): chocan con la CSP. No hay que aflojar la política por eso.
 
