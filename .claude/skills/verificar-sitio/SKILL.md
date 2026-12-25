@@ -1,6 +1,6 @@
 ---
 name: verificar-sitio
-description: Verifica el sitio de ualvarez con un solo comando, tal como quedaría publicado en Cloudflare. Revisa accesibilidad con axe-core, la Content-Security-Policy de _headers, errores de JavaScript, desborde horizontal de 320 a 1440 px, objetivos táctiles de 44 px, el menú para celular (con y sin JavaScript) y el botón «Copiar el email». Opcionalmente compara capturas de antes y después contra main y revisa las cabeceras en producción. Usala siempre después de tocar cualquier HTML, CSS, JavaScript, imagen o _headers de este repo y antes de commitear o abrir un PR, aunque el cambio parezca chico. También cuando pidan «verificá el sitio», «probá la página», «¿está todo bien?», «¿se rompió algo?» o «fijate que ande en el celular», o después de aceptar un PR, para confirmar producción.
+description: Verifica el sitio de ualvarez con un solo comando, tal como quedaría publicado en Cloudflare. Revisa accesibilidad con axe-core, la Content-Security-Policy de _headers, errores de JavaScript, desborde horizontal de 320 a 1440 px, objetivos táctiles de 44 px, el menú para celular (con y sin JavaScript), el botón «Copiar el email» y que WhatsApp se vea sin bajar en el celular. Opcionalmente compara capturas de antes y después contra main y revisa las cabeceras en producción. Usala siempre después de tocar cualquier HTML, CSS, JavaScript, imagen o _headers de este repo y antes de commitear o abrir un PR, aunque el cambio parezca chico. También cuando pidan «verificá el sitio», «probá la página», «¿está todo bien?», «¿se rompió algo?» o «fijate que ande en el celular», o después de aceptar un PR, para confirmar producción.
 ---
 
 # Verificar el sitio
@@ -38,6 +38,7 @@ Tarda unos 30 segundos y sale con código 0 si todo pasa y 1 si algo falla. La p
   - Se cierra al elegir una sección, al tocar «Escribime», con Escape (y el foco vuelve al botón), al tocar afuera y cuando el foco del teclado sale del encabezado.
   - Sin JavaScript, las secciones siguen visibles.
 - **Copiar el email:** el aviso dice «Email copiado.».
+- **WhatsApp a la vista:** toda página que enlaza a WhatsApp muestra un acceso entero en la primera pantalla, sin bajar, a 320, 375 y 390 px (con el alto aproximado que dejan libre las barras del navegador), y el botón flotante frena antes del bloque de contacto.
 
 ## Cómo leer el resultado
 
@@ -46,6 +47,7 @@ El script imprime un informe en Markdown (y lo guarda en `informe.md` dentro de 
 - **❌ en CSP local:** casi siempre es un `<script>` escrito dentro del HTML o un `onclick`. La solución es mover el código a `assets/js/`, no aflojar la política. Si el cambio necesita un dominio nuevo (fuentes, analítica, un formulario), hay que agregarlo a la directiva que corresponde en `_headers`. Si el dominio recibe datos de visitantes, también hay que actualizar `privacidad.html`.
 - **❌ en objetivos táctiles:** el informe dice qué elemento y su tamaño. Se arregla con `min-height: 44px` o más relleno, usando las variables de `base.css`.
 - **❌ en desborde:** el informe dice desde qué ancho se desborda. Suele ser un ancho fijo en px o un texto largo sin cortar.
+- **❌ en WhatsApp a la vista:** el botón flotante usa `position: sticky`, así que casi siempre es un `overflow: hidden` nuevo en `<main>` (o en `<html>` y `<body>` a la vez), o que el enlace dejó de estar justo antes de `.contacto`, como hijo directo de `<main>`.
 - **Capturas «distinta»:** no es una falla. Si el alto no cambió y el porcentaje de píxeles distintos es muy bajo (alrededor de 0,2 % o menos) en una página que no tocaste, suele ser ruido del suavizado de las fuentes: confirmalo mirando la imagen lado a lado. Un cambio real de una palabra también mueve pocos píxeles, pero concentrados en un lugar. Mirá las imágenes `lado-*.png` (antes a la izquierda, después a la derecha) y confirmá que los cambios sean los buscados. Si la diferencia no era intencional, investigala.
 - **En producción,** las páginas se piden sin «.html» (`/privacidad`), como las sirve Cloudflare. Si aparece un bloqueo de CSP por un script de `/cdn-cgi/` o de `static.cloudflareinsights.com`, es algo que Cloudflare inyecta (ofuscar emails, Rocket Loader, Web Analytics): se apaga en el panel de Cloudflare, no se afloja la política.
 

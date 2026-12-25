@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Verifica el sitio de ualvarez: accesibilidad, menú para celular, desborde, objetivos táctiles,
+// Verifica el sitio de ualvarez: accesibilidad, menú para celular, WhatsApp a la vista, desborde, objetivos táctiles,
 // Content-Security-Policy (sirviendo la carpeta con las cabeceras de _headers) y, opcionalmente,
 // capturas de antes y después contra una rama y las cabeceras en producción.
 //
@@ -197,6 +197,39 @@ async function verificarLocal(navegador, base) {
       const aviso = (await pagina.textContent('#aviso')).trim();
       anotar('Copiar el email', archivo, aviso === 'Email copiado.', `Aviso: «${aviso}»`);
     }
+    await contexto.close();
+  }
+
+  // 5. WhatsApp a la vista (solo páginas que lo enlazan): un acceso entero en la primera pantalla del celular.
+  // Los altos son, aproximados, los que dejan libres las barras del navegador.
+  for (const archivo of PAGINAS) {
+    const contexto = await navegador.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
+    const pagina = await contexto.newPage();
+    await pagina.goto(`${base}/${archivo}`);
+    if (!(await pagina.$('a[href*="wa.me"]'))) { await contexto.close(); continue; }
+    await pagina.evaluate(() => document.fonts.ready);
+    const fallas = [];
+    for (const [ancho, alto] of [[320, 454], [375, 548], [390, 664]]) {
+      await pagina.setViewportSize({ width: ancho, height: alto });
+      const { seVe, pisa } = await pagina.evaluate(() => {
+        const ir = (y) => window.scrollTo({ top: y, behavior: 'instant' });
+        // Se ve si está entero dentro de la pantalla y no tiene nada encima.
+        const aLaVista = (e) => {
+          const c = e.getBoundingClientRect();
+          return c.height > 0 && c.top >= 0 && c.bottom <= window.innerHeight
+            && e.contains(document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2));
+        };
+        ir(0);
+        const visible = [...document.querySelectorAll('a[href*="wa.me"]')].some(aLaVista);
+        ir(document.documentElement.scrollHeight);
+        const flotante = document.querySelector('.boton-flotante');
+        const contacto = document.querySelector('.contacto');
+        return { seVe: visible, pisa: !!flotante && !!contacto && flotante.getBoundingClientRect().bottom > contacto.getBoundingClientRect().top };
+      });
+      if (!seVe) fallas.push(`${ancho}×${alto}: hay que bajar para encontrarlo`);
+      if (pisa) fallas.push(`${ancho}×${alto}: el botón flotante tapa el contacto o el pie`);
+    }
+    anotar('WhatsApp a la vista (320, 375 y 390 px)', archivo, fallas.length === 0, fallas.join('\n'));
     await contexto.close();
   }
 }

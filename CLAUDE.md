@@ -13,7 +13,7 @@ Un Worker de Cloudflare (`ualvarez-web`, conectado a este repo con Workers Build
 ## Cómo verlo y probarlo
 
 - No hay build ni linter. Para ver la página alcanza con abrir `index.html` o servir la carpeta (`python3 -m http.server`).
-- Después de cualquier cambio, correr la skill `verificar-sitio` (`node .claude/skills/verificar-sitio/scripts/verificar.js`, con `--comparar origin/main` si cambia cómo se ve). Revisa accesibilidad, CSP, desborde, objetivos táctiles, el menú para celular y «Copiar el email».
+- Después de cualquier cambio, correr la skill `verificar-sitio` (`node .claude/skills/verificar-sitio/scripts/verificar.js`, con `--comparar origin/main` si cambia cómo se ve). Revisa accesibilidad, CSP, desborde, objetivos táctiles, el menú para celular, «Copiar el email» y que WhatsApp se vea sin bajar en el celular.
 - Las cabeceras de `_headers` (incluida la Content-Security-Policy) solo se aplican en Cloudflare: abriendo los archivos en local no se prueban. Para probar la CSP hay que servir la carpeta con un servidor que agregue esas cabeceras.
 - En el panel de Cloudflare tienen que quedar apagadas las funciones que inyectan scripts en la página (ofuscación de emails, Rocket Loader, Web Analytics automático): chocan con la CSP. No hay que aflojar la política por eso.
 
@@ -36,6 +36,7 @@ Un Worker de Cloudflare (`ualvarez-web`, conectado a este repo con Workers Build
 - Usar siempre las variables de `base.css`: colores (`--tinta`, `--papel`, `--violeta`…), tamaños de letra (`--texto-etiqueta` a `--texto-display`), espaciado (`--e-1` 4px a `--e-9` 96px), radios (`--radio-chico`, `--radio-tarjeta`, `--radio-pildora`), `--sombra` y `--transicion`. No escribir colores hexadecimales fuera de `:root` (salvo `theme-color` en el `<head>`). El relleno interno de botones y chips es la única excepción a la escala de espaciado.
 - Puntos de corte: solo 400, 560, 760 y 900 px (están anotados al principio de `base.css` porque las variables no funcionan dentro de `@media`).
 - Botones: `.boton` más `.boton-principal` (violeta) o `.boton-secundario` (borde); `.boton-chico` para el encabezado.
+- `.boton-flotante` es el acceso a WhatsApp siempre a la vista en el celular (hasta 760 px), en `index.html`, las páginas de servicio y el caso. Va como hijo directo de `<main>`, justo antes de `<section class="contacto">`: usa `position: sticky` y por eso frena ahí, sin tapar el contacto ni el pie. Deja de acompañar la lectura si `<main>` (o `<html>` y `<body>` a la vez) tiene `overflow: hidden`.
 - `.etiqueta` sola es el texto en mayúsculas que va arriba de un título. Combinada con `.chip` («Demo») o `.numero` (numeración de servicios) se usa en línea.
 - Las secciones oscuras llevan la clase `.oscuro`, que ajusta el color de foco y de las etiquetas.
 
@@ -43,7 +44,7 @@ Un Worker de Cloudflare (`ualvarez-web`, conectado a este repo con Workers Build
 
 `_headers` define una CSP estricta: `script-src 'self'`, así que **no se pueden agregar scripts inline ni atributos `onclick`/`on*`**: todo el JavaScript va en archivos de `assets/js/`. Los estilos inline sí están permitidos. Cualquier recurso de un dominio nuevo (fuentes, imágenes, analítica, un formulario) necesita agregarse a la directiva correspondiente de la CSP; hoy solo están permitidos Google Fonts (`fonts.googleapis.com` y `fonts.gstatic.com`).
 
-El contacto es por mail y por WhatsApp (`wa.me/5493412507273`, con un mensaje inicial distinto en cada página); la política de privacidad menciona los dos canales. Si se cambia el número, actualizalo en los botones de contacto y en el `telephone` de los datos estructurados de `index.html`.
+El contacto es por mail y por WhatsApp (`wa.me/5493412507273`, con un mensaje inicial distinto en cada página); la política de privacidad menciona los dos canales. Si se cambia el número o un mensaje, actualizalo en los botones de contacto y en el flotante de cada página; el número va también en el `telephone` de los datos estructurados de `index.html`.
 
 Si se suma algo que recibe o registra datos de visitantes (un formulario, estadísticas, cookies), hay que actualizar también `privacidad.html` y su fecha de «Última actualización»: la política dice explícitamente que el sitio no tiene formularios, cookies ni seguimiento.
 
