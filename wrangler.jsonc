@@ -17,6 +17,9 @@
   },
   "workers_dev": true,
   "preview_urls": true,
+  // Sin este bloque, «npx wrangler preview» (lo que Cloudflare corre en las ramas que no son main) termina con error.
+  // Va vacío a propósito: la vista previa usa la misma configuración que producción.
+  "previews": {},
   "observability": {
     "enabled": true
   }
